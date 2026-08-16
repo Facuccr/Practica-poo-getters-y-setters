@@ -1,4 +1,4 @@
-export class Empleado {
+class Empleado {
   protected nombre: string;
   protected antiguedad: number;
 
@@ -12,24 +12,24 @@ export class Empleado {
   }
 
   describir(): string {
-    return `${this.nombre} (${this.antiguedad} años) — sueldo: $${this.calcularSueldo()}`;
+    return `${this.nombre} (${this.antiguedad} años) - sueldo $${this.calcularSueldo()}`;
   }
 }
 
-export class EmpleadoFijo extends Empleado {
-  private sueldoBase: number;
+class EmpleadoFijo extends Empleado {
+  sueldoBase: number;
 
   constructor(nombre: string, antiguedad: number, sueldoBase: number) {
     super(nombre, antiguedad);
+
     this.sueldoBase = sueldoBase;
   }
-
-  override calcularSueldo(): number {
+  calcularSueldo(): number {
     const bonoAntiguedad = this.sueldoBase * (0.02 * this.antiguedad);
     return this.sueldoBase + bonoAntiguedad;
   }
 }
 
-const empFijo = new EmpleadoFijo("Facundo   ", 3, 500000);
+const empFijo = new EmpleadoFijo("Facundo", 3, 500000);
 
 console.log(empFijo.describir());
